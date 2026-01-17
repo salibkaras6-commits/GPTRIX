@@ -1,0 +1,29 @@
+{
+    "name": "ai-chat-website",
+    "version": "1.0.0",
+    "description": "KI Chat Website mit Ollama (DeepSeek R1) für Google Cloud Hosting",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "ai",
+        "chat",
+        "ollama",
+        "google-cloud"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.18.2",
+        "cors": "^2.8.5",
+        "axios": "^1.6.0",
+        "dotenv": "^16.3.1",
+        "body-parser": "^1.20.2"
+    },
+    "engines": {
+        "node": "18.x"
+    }
+}

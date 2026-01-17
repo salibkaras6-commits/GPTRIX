@@ -1,0 +1,54 @@
+# Docker Compose für lokale Entwicklung mit Ollama
+
+version: '3.8'
+
+services:
+  # Ollama LLM Server
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-server
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - ai-network
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:11434/api/tags" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Node.js App
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-chat-app
+    ports:
+      - "3000:8080"
+    environment:
+      - PORT=8080
+      - NODE_ENV=development
+      - OLLAMA_API=http://ollama:11434/api/generate
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - ai-network
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  ollama-data:
+    driver: local
+
+networks:
+  ai-network:
+    driver: bridge
